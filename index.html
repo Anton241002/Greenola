@@ -270,6 +270,32 @@ footer{padding-block:clamp(48px,6vw,64px) 32px;border-top:1px solid var(--stone)
 .bt .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;counter-reset:s}
 .bt .steps li{background:var(--bone);border:var(--hair);border-radius:var(--r);padding:24px;display:grid;gap:10px;align-content:start}
 .bt .steps p{font:400 17px/1.45 var(--serif);color:var(--ash)}
+/* ---------- Spiel: Treber-Zuordnung ---------- */
+.bt .game{display:grid;gap:18px;background:var(--bone);border:var(--hair);border-radius:var(--r);padding:clamp(18px,3vw,32px);max-width:980px}
+.bt .game-top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.bt .game-stats{display:flex;flex-wrap:wrap;gap:4px 20px;font:400 12px/1.6 var(--mono);color:var(--ash)}
+.bt .game-stats b{font-weight:500;color:var(--ink)}
+.bt .game .track{height:8px}
+.bt .game .track i{left:0;width:0;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.bt .game-board{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px clamp(10px,3vw,28px)}
+.bt .game-col{display:grid;gap:8px;align-content:start}
+.bt .game-col>.mono{padding-bottom:2px}
+.bt .gcard{appearance:none;display:flex;align-items:center;gap:10px;width:100%;min-height:64px;text-align:left;background:var(--canvas);color:var(--ink);border:var(--hair);border-radius:var(--r);padding:12px 14px;font:400 16px/1.35 var(--serif);cursor:pointer;transition:background-color var(--t),border-color var(--t),box-shadow var(--t)}
+.bt .gcard.term{font:500 20px/1.2 var(--serif)}
+.bt .gcard:hover:not(.done){background:var(--linen)}
+.bt .gcard[aria-pressed=true]{background:var(--linen);border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.bt .gcard:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bt .gcard .txt{flex:1;min-width:0}
+.bt .gcard .pn{flex:0 0 auto;display:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--canvas);font:500 12px/22px var(--mono);text-align:center}
+.bt .gcard.done{cursor:default;background:color-mix(in oklab,var(--ink) 9%,var(--canvas));border-color:color-mix(in oklab,var(--ink) 35%,transparent)}
+.bt .gcard.done .pn{display:block}
+.bt .gcard.wrong{border-color:#8A3B12;box-shadow:0 0 0 1px #8A3B12 inset;animation:gshake .35s}
+@keyframes gshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion: reduce){.bt .gcard.wrong{animation:none}.bt .game .track i{transition:none}}
+.bt .game-msg{font:400 17px/1.45 var(--serif);color:var(--ash);min-height:3.1em;margin:0}
+.bt .game-msg b{font-weight:500;color:var(--ink)}
+.bt .game-msg.win{color:var(--ink)}
+@media (max-width:560px){.bt .gcard{font-size:15px;padding:10px 10px;min-height:72px}.bt .gcard.term{font-size:18px}}
 .bt .steps.four{grid-template-columns:repeat(4,1fr)}
 @media (max-width:960px){.bt .steps.four{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.bt .steps.four{grid-template-columns:1fr}}
@@ -347,6 +373,8 @@ body.on-sub .top{background:var(--bg)}
 .btn.wide{width:100%;justify-content:center;padding-block:1em;font-size:15px}
 .checkout{display:grid;gap:12px}
 .checkout .note{font:400 17px/1.45 var(--serif);color:var(--ash)}
+.checkout .notice{background:var(--linen);border-left:3px solid var(--ember);border-radius:var(--r);padding:12px 14px;font:400 16px/1.5 var(--serif);color:var(--ink)}
+.checkout .notice b{font-weight:600}
 .facts-box{border-top:1px solid var(--stone);padding-top:14px}
 .facts-box summary{cursor:pointer;font-size:14px;font-weight:500}
 .facts-box p{font:400 16px/1.5 var(--serif);color:var(--ash);margin-top:8px}
@@ -564,6 +592,7 @@ body.on-sub .top{background:var(--bg)}
       <button class="btn dark wide" type="button" id="toCheckout">Zur Kasse</button>
 
       <form class="checkout" id="checkout" hidden novalidate>
+        <p class="notice" role="note"><b>Wichtiger Hinweis:</b> Alle Vormerkungen, die vor dem 28. Oktober 2026 abgegeben wurden, konnten aus technischen Gründen nicht erfasst werden. Wenn du dich schon früher vorgemerkt hast, trag dich bitte noch einmal ein. Dir entstehen dadurch keine Nachteile oder Kosten, und eine Vormerkung ist ohnehin nicht verbindlich. Wir entschuldigen uns für die Umstände.</p>
         <p class="note">Die Online-Bezahlung ist noch nicht freigeschaltet. Trag deine E-Mail ein, dann merken wir deine Bestellung vor und melden uns, sobald du bezahlen kannst.</p>
         <p class="fine">Das Vormerken ist noch keine verbindliche Bestellung. Verbindlich wird sie erst, wenn du unsere Bestätigung per E-Mail annimmst. Es gelten unsere <a href="#agb">AGB</a>. Wie wir mit deiner E-Mail-Adresse umgehen, steht in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
         <label class="sr" for="shopMail">E-Mail-Adresse</label>
@@ -643,6 +672,26 @@ body.on-sub .top{background:var(--bg)}
   <div class="text-col fade">
     <p class="prose">Treber besteht vor allem aus den äusseren Schichten des Getreidekorns, also den Schalen, und aus Resten des Mehlkörpers <sup><a href="#q2">2</a></sup>. Darum enthält er viele <b>Ballaststoffe</b> und viel <b>pflanzliches Eiweiss</b>.</p>
     <p class="prose">Getrocknet sind es grob 25 % Eiweiss und rund 40 % Ballaststoffe, dazu kommen Fett, Mineralstoffe und weitere Pflanzenstoffe <sup><a href="#q4">4</a></sup>. Die genauen Werte hängen vom Getreide und vom Brauverfahren ab.</p>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:0" id="spiel">
+  <div class="head fade">
+    <p class="eyebrow">Spiel</p>
+    <h2 class="h-lg">Kennst du dich jetzt aus?</h2>
+    <p class="prose">Verbinde jeden Begriff mit seiner Bedeutung. Tippe zuerst einen Begriff an, dann die passende Erklärung, oder umgekehrt. Die Antworten stehen weiter oben auf dieser Seite.</p>
+  </div>
+  <div class="game fade" id="treberGame">
+    <div class="game-top">
+      <p class="game-stats"><span>Verbunden: <b id="gFound">0</b> von <b id="gTotal">6</b></span><span>Fehlversuche: <b id="gTries">0</b></span></p>
+      <button class="btn light" type="button" id="gRestart">Neu mischen</button>
+    </div>
+    <div class="track" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="gTrack"><i id="gBar"></i></div>
+    <div class="game-board">
+      <div class="game-col"><span class="mono">Begriff</span><div class="game-col" id="gTerms"></div></div>
+      <div class="game-col"><span class="mono">Bedeutung</span><div class="game-col" id="gDefs"></div></div>
+    </div>
+    <p class="game-msg" id="gMsg" aria-live="polite">Los geht’s: Wähle einen Begriff.</p>
   </div>
 </section>
 
@@ -1099,6 +1148,91 @@ Promise.all([(getComputedStyle(stage).backgroundImage.match(/url\(["']?(.*?)["']
   gran = a || b; foam = b || a; ready = !!(foam && gran);
   readTarget(); cur = target; needDraw = true;
 });
+})();
+</script>
+<script>
+/* Treber-Zuordnung: sechs von acht Paaren, jedes Mal neu gemischt */
+(() => {
+const root = document.getElementById('treberGame');
+if (!root) return;
+const POOL = [
+  {id:'malz', t:'Malz', d:'Getreide, das kurz keimt und dann getrocknet wird', f:'Malz ist angekeimtes und getrocknetes Getreide, meist Gerste. Es ist die Grundlage fürs Bier und damit auch für den Treber.'},
+  {id:'wuerze', t:'Würze', d:'Süsse Flüssigkeit, aus der später Bier wird', f:'Beim Maischen löst sich der Zucker aus dem Malz im Wasser. Diese süsse Flüssigkeit heisst Würze, und erst aus ihr wird durch Gärung Bier.'},
+  {id:'treber', t:'Treber', d:'Fester Rest, der beim Läutern übrig bleibt', f:'Beim Läutern wird die Würze vom festen Rest getrennt. Dieser Rest, vor allem Schalen und Reste des Korns, ist der Biertreber.'},
+  {id:'ballast', t:'Ballaststoffe', d:'Rund 40 % des getrockneten Trebers', f:'Getrockneter Treber besteht zu rund 40 % aus Ballaststoffen, weil er vor allem aus den äusseren Schichten des Korns besteht.'},
+  {id:'eiweiss', t:'Eiweiss', d:'Etwa 25 % des getrockneten Trebers', f:'Getrockneter Treber enthält grob 25 % pflanzliches Eiweiss. Das macht ihn auch für Lebensmittel interessant.'},
+  {id:'alkohol', t:'Alkohol', d:'Steckt nicht im Treber, entsteht erst später in der Würze', f:'Der Treber wird abgetrennt, bevor die Würze vergoren wird. Der Alkohol entsteht erst danach, deshalb enthält Treber keinen.'},
+  {id:'gluten', t:'Gluten', d:'Ist enthalten, weil Treber von Getreide stammt', f:'Treber stammt von glutenhaltigem Getreide und enthält deshalb Gluten. Für Menschen mit Zöliakie ist er nicht geeignet.'},
+  {id:'upcycling', t:'Upcycling', d:'Aus einem Nebenprodukt wird ein neues Lebensmittel', f:'Statt im Tierfutter oder in der Biogasanlage zu landen, wird der Treber bei uns zu Granola. Das nennt man Upcycling.'}
+];
+const N = 6;
+const $ = id => document.getElementById(id);
+const elTerms = $('gTerms'), elDefs = $('gDefs'), elMsg = $('gMsg'), elFound = $('gFound'), elTries = $('gTries'), elBar = $('gBar'), elTrack = $('gTrack'), btnRestart = $('gRestart');
+let round = [], found = 0, tries = 0, sel = null, locked = false;
+
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function card(p, side) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'gcard ' + (side === 't' ? 'term' : 'def');
+  b.dataset.id = p.id; b.dataset.side = side;
+  b.setAttribute('aria-pressed', 'false');
+  const n = document.createElement('span'); n.className = 'pn'; n.setAttribute('aria-hidden', 'true');
+  const t = document.createElement('span'); t.className = 'txt'; t.textContent = side === 't' ? p.t : p.d;
+  b.append(n, t);
+  b.addEventListener('click', () => pick(b));
+  return b;
+}
+function say(html, win) { elMsg.className = 'game-msg' + (win ? ' win' : ''); elMsg.textContent = ''; elMsg.append(html); }
+function bold(text, rest) { const f = document.createDocumentFragment(), b = document.createElement('b'); b.textContent = text; f.append(b, ' ' + rest); return f; }
+function stats() {
+  elFound.textContent = found; elTries.textContent = tries;
+  elBar.style.width = (found / N * 100) + '%';
+  elTrack.setAttribute('aria-valuenow', found);
+}
+function clearSel() { if (sel) { sel.el.setAttribute('aria-pressed', 'false'); sel = null; } }
+function pick(el) {
+  if (locked || el.classList.contains('done')) return;
+  const side = el.dataset.side, id = el.dataset.id;
+  if (!sel) { sel = {el, side, id}; el.setAttribute('aria-pressed', 'true'); return; }
+  if (sel.el === el) { clearSel(); return; }
+  if (sel.side === side) { clearSel(); sel = {el, side, id}; el.setAttribute('aria-pressed', 'true'); return; }
+  const a = sel.el, b = el;
+  if (sel.id === id) {
+    clearSel();
+    found++;
+    [a, b].forEach(x => { x.classList.add('done'); x.disabled = true; x.querySelector('.pn').textContent = found; });
+    stats();
+    const p = round.find(r => r.id === id);
+    if (found === N) finish(); else say(bold('Richtig!', p.f));
+  } else {
+    tries++; stats();
+    locked = true;
+    [a, b].forEach(x => x.classList.add('wrong'));
+    say('Das passt nicht zusammen. Versuch es nochmals.');
+    setTimeout(() => { [a, b].forEach(x => x.classList.remove('wrong')); clearSel(); locked = false; }, 550);
+  }
+}
+function finish() {
+  let txt;
+  if (tries === 0) txt = 'Kein einziger Fehlversuch. Du bist ein echter Treber-Profi.';
+  else if (tries <= 3) txt = 'Das war stark, nur ' + tries + (tries === 1 ? ' Fehlversuch.' : ' Fehlversuche.') + ' Mit «Neu mischen» bekommst du andere Begriffe.';
+  else txt = 'Geschafft mit ' + tries + ' Fehlversuchen. Lies oben nochmals nach und versuch es mit weniger Fehlern.';
+  say(bold('Alle sechs verbunden!', txt), true);
+}
+function start() {
+  round = shuffle(POOL).slice(0, N);
+  found = 0; tries = 0; sel = null; locked = false;
+  elTerms.textContent = ''; elDefs.textContent = '';
+  shuffle(round).forEach(p => elTerms.append(card(p, 't')));
+  shuffle(round).forEach(p => elDefs.append(card(p, 'd')));
+  $('gTotal').textContent = N; elTrack.setAttribute('aria-valuemax', N);
+  stats();
+  say('Los geht’s: Wähle einen Begriff.');
+}
+btnRestart.addEventListener('click', start);
+start();
 })();
 </script>
 </body></html>
