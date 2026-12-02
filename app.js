@@ -221,10 +221,9 @@ if (io){
     if (!el.closest('[hidden]')) reveal(el);
   });
 
-  /* Bilder von unten aufdecken, Merkmale nacheinander */
+  /* Bilder von unten aufdecken */
   document.querySelectorAll('#produkt .shot, .bt .photo, .shop-shot').forEach(el => el.classList.add('wipe'));
-  document.querySelectorAll('.chips').forEach(ul => [...ul.children].forEach((li, n) => li.style.setProperty('--n', n)));
-  document.querySelectorAll('.shop-buy .chips').forEach(ul => ul.parentElement.classList.add('reveal'));
+  $('.shop-buy').classList.add('reveal');
   document.querySelectorAll('.mix').forEach(reveal);
 
   /* Zahlen zählen hoch, sobald sie sichtbar werden (Screenreader lesen nur den Endwert) */
