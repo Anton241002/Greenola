@@ -29,7 +29,7 @@
 <link rel="preload" href="images/granola.jpg" as="image">
 <link rel="preload" href="fonts/inter-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 
 <script type="application/ld+json">
 {
@@ -114,6 +114,12 @@
   <div class="copy buy-box">
     <h2 class="h-lg">Greenola – 300 g</h2>
     <p class="price">CHF 9.50 <span class="unit">300 g, CHF 3.17 pro 100 g</span></p>
+    <ul class="chips" aria-label="Auf einen Blick">
+      <li><b>12 %</b> Biertreber</li>
+      <li><b>14 g</b> Ballaststoffe pro 100 g</li>
+      <li><b>6</b> Portionen à 50 g</li>
+      <li>Hergestellt in der Schweiz</li>
+    </ul>
     <div class="actions"><a class="btn dark" href="#shop">Kaufen</a><button class="btn light" type="button" id="recipeBtn" aria-expanded="false" aria-controls="rezept">Rezept ansehen <span class="arr" aria-hidden="true">↓</span></button></div>
     <p class="mono">Zutaten, Allergene und Nährwerte findest du unter <a href="#rezept">Rezept</a>.</p>
   </div>
@@ -152,6 +158,17 @@
         <p class="prose"><b>Zutaten:</b> Haferflocken (<b>Hafer</b>), Melasse, Sonnenblumenkerne, Biertreber 12 % (<b>Gersten</b>malz), <b>Mandeln</b> 12 %, Rapsöl, Cranberries 8 % (Cranberries, Zucker, Sonnenblumenöl), Leinsamen, Kokoschips, Honig, Zimt, Kardamom. Kann Spuren von Erdnüssen, anderen Schalenfrüchten und Sesam enthalten.</p>
         <p class="prose rc-allerg">Enthält <b>glutenhaltiges Getreide</b> (Hafer und Gerste) und <b>Schalenfrüchte</b> (Mandeln).</p>
         <h3 class="rc-title rc-gap">Nährwerte</h3>
+        <figure class="mix" role="img" aria-label="100 g Granola enthalten 36 g Kohlenhydrate, 32 g Fett, 14 g Ballaststoffe, 13 g Eiweiss und 5 g Übriges.">
+          <figcaption class="mono">So setzen sich 100 g zusammen</figcaption>
+          <div class="mix-bar" aria-hidden="true"><i style="--v:36;--c:var(--ink);--n:0"></i><i style="--v:32;--c:var(--ember);--n:1"></i><i style="--v:14;--c:var(--amber);--n:2"></i><i style="--v:13;--c:var(--mist);--n:3"></i><i style="--v:5;--c:var(--stone);--n:4"></i></div>
+          <ul class="mix-key" aria-hidden="true">
+            <li><i style="--c:var(--ink)"></i>Kohlenhydrate <b>36 g</b></li>
+            <li><i style="--c:var(--ember)"></i>Fett <b>32 g</b></li>
+            <li><i style="--c:var(--amber)"></i>Ballaststoffe <b>14 g</b></li>
+            <li><i style="--c:var(--mist)"></i>Eiweiss <b>13 g</b></li>
+            <li><i style="--c:var(--stone)"></i>Übriges <b>5 g</b></li>
+          </ul>
+        </figure>
         <table class="nv">
           <caption>Nährwerte pro 100 g und pro Portion («Big 7» nach Schweizer LIV)</caption>
           <thead><tr><th scope="col">Nährwerte</th><th scope="col">pro 100 g</th><th scope="col">pro Portion</th></tr></thead>
@@ -206,6 +223,12 @@
       <h1 class="h-lg">Greenola – 300 g</h1>
       <p class="shop-price">CHF 9.50 <span class="unit">pro Packung à 300 g, CHF 3.17 pro 100 g</span></p>
       <p class="prose">Knuspriges, gebackenes Granola aus Biertreber, einem Nebenprodukt der Bierherstellung.</p>
+      <ul class="chips" aria-label="Auf einen Blick">
+        <li><b>12 %</b> Biertreber</li>
+        <li><b>14 g</b> Ballaststoffe pro 100 g</li>
+        <li><b>6</b> Portionen à 50 g</li>
+        <li>Hergestellt in der Schweiz</li>
+      </ul>
 
       <div class="opt">
         <p class="eyebrow">Menge</p>
@@ -289,10 +312,10 @@
     <p class="prose">Biertreber ist der feste Rückstand beim Bierbrauen. Er besteht meist aus Gerste, die zu Malz verarbeitet wurde, manchmal auch aus Weizen, Hafer oder Mais <sup><a href="#q2">2</a></sup>. Vier Schritte führen zu ihm <sup><a href="#q3">3</a></sup>:</p>
   </div>
   <ol class="steps four">
-    <li class="fade"><span class="mono">1 · Mälzen</span><p>Das Getreide keimt kurz an und wird dann getrocknet. So entsteht Malz.</p></li>
-    <li class="fade"><span class="mono">2 · Maischen</span><p>Das Malz wird geschrotet und mit warmem Wasser vermischt. Dabei wird die Stärke zu Zucker, der sich im Wasser löst.</p></li>
-    <li class="fade"><span class="mono">3 · Läutern</span><p>Die süsse Flüssigkeit, die Würze, wird vom festen Rest getrennt. Dieser Rest ist der Biertreber.</p></li>
-    <li class="fade"><span class="mono">4 · Vergären</span><p>Aus der Würze wird später Bier. Der Treber ist zu diesem Zeitpunkt längst abgetrennt.</p></li>
+    <li class="fade" style="--d:0ms"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 21c-3.1 0-5-2.6-5-6s1.9-6 5-6 5 2.6 5 6-1.9 6-5 6z"/><path pathLength="1" d="M12 12.5v5.5"/><path pathLength="1" d="M12 9V5.5"/><path pathLength="1" d="M12 6.2c.2-2.1 1.8-3.5 4.2-3.5-.2 2.2-1.9 3.5-4.2 3.5z"/></svg><span class="mono">1 · Mälzen</span><p>Das Getreide keimt kurz an und wird dann getrocknet. So entsteht Malz.</p></li>
+    <li class="fade" style="--d:110ms"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 10h16v5.5a4.5 4.5 0 0 1-4.5 4.5h-7A4.5 4.5 0 0 1 4 15.5z"/><path pathLength="1" d="M2 11.5h2M20 11.5h2"/><path pathLength="1" d="M7.5 14.5c1-.9 2-.9 3 0s2 .9 3 0 2-.9 3 0"/><path pathLength="1" d="M9.5 7.5c0-1 1-1.2 1-2.2s-1-1.2-1-2.2M14 7.5c0-1 1-1.2 1-2.2s-1-1.2-1-2.2"/></svg><span class="mono">2 · Maischen</span><p>Das Malz wird geschrotet und mit warmem Wasser vermischt. Dabei wird die Stärke zu Zucker, der sich im Wasser löst.</p></li>
+    <li class="fade" style="--d:220ms"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 4h16l-6 7.5v5.5l-4 2v-7.5z"/><path pathLength="1" d="M8 6.8h.01M11.5 6.8h.01M15 6.8h.01"/><path pathLength="1" d="M17 15.5c.9 1.1.9 2 0 2.5-.9-.5-.9-1.4 0-2.5z"/></svg><span class="mono">3 · Läutern</span><p>Die süsse Flüssigkeit, die Würze, wird vom festen Rest getrennt. Dieser Rest ist der Biertreber.</p></li>
+    <li class="fade" style="--d:330ms"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M7 6h9l-1 14H8z"/><path pathLength="1" d="M6.4 6.4c-.3-1.7 1.3-2.8 2.7-2.1.7-1.1 2.5-1.3 3.4-.2 1.3-.6 3.1.2 3 2.3"/><path pathLength="1" d="M16 9h1.4a2.6 2.6 0 0 1 2.6 2.6v1.8a2.6 2.6 0 0 1-2.6 2.6h-1.9"/><path pathLength="1" d="M10.6 12h.01M12.4 15.5h.01M10.9 18h.01"/></svg><span class="mono">4 · Vergären</span><p>Aus der Würze wird später Bier. Der Treber ist zu diesem Zeitpunkt längst abgetrennt.</p></li>
   </ol>
 </section>
 
@@ -569,6 +592,6 @@
     <div class="legal"><span class="mono">© 2026 greenola, ein Miniunternehmen im YES Company Programme</span><nav class="legal-nav" aria-label="Rechtliches"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#agb">AGB</a></nav><span class="mono">Fotos: Unsplash</span></div>
   </div>
 </footer>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -157,7 +157,7 @@ function showView(name){
   view = name;
   Object.entries(views).forEach(([k, el]) => { el.hidden = k !== name; });
   document.body.classList.toggle('on-sub', !!name);
-  if (name) views[name].querySelectorAll('.fade').forEach(reveal);
+  if (name) views[name].querySelectorAll('.fade, .split, .wipe, .reveal').forEach(reveal);
   lastC = -1; needDraw = true; updInk(true);
 }
 function swap(id, smooth){
@@ -192,18 +192,63 @@ document.addEventListener('click', e => {
 
 /* ---------- Weiches Einblenden beim Scrollen ---------- */
 const io = (!reduce && 'IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); if (e.target._onIn) e.target._onIn(); }
 }), {rootMargin: '0px 0px -8% 0px', threshold: .08}) : null;
 function reveal(el){ if (!io){ el.classList.add('in'); return; } el.classList.remove('in'); io.observe(el); }
 if (io){
   document.querySelectorAll('.explain-head, .idea-foot, #produkt .shot, #produkt .buy-box, .team-head, .person, .yes-card').forEach(el => { el.classList.add('reveal'); reveal(el); });
   document.querySelectorAll('.person').forEach((el, i) => el.style.setProperty('--d', (i % 3) * 90 + 'ms'));
   $('#produkt .buy-box').style.setProperty('--d', '120ms');
+
+  /* Überschriften Wort für Wort: Wörter (samt angehängten Zeichen und Bildern) in Hüllen legen */
+  document.querySelectorAll('.explain-head h2, #produkt .buy-box h2, .recipe-sec h2, .team-head h2, .yes-card h2, .bt h1, .bt h2.h-lg, .shop-buy h1').forEach(el => {
+    let i = 0, word = [];
+    const nodes = [...el.childNodes]; el.textContent = '';
+    const flush = () => {
+      if (!word.length) return;
+      const w = document.createElement('span'), inner = document.createElement('span');
+      w.className = 'w'; inner.style.setProperty('--i', i++); inner.append(...word); w.append(inner); el.append(w); word = [];
+    };
+    nodes.forEach(n => {
+      if (n.nodeType !== 3){ word.push(n); return; }
+      n.textContent.split(/([ \t\n]+)/).forEach(part => {
+        if (!part) return;
+        if (/^[ \t\n]+$/.test(part)){ flush(); el.append(' '); } else word.push(document.createTextNode(part));
+      });
+    });
+    flush();
+    el.classList.add('split');
+    if (!el.closest('[hidden]')) reveal(el);
+  });
+
+  /* Bilder von unten aufdecken, Merkmale nacheinander */
+  document.querySelectorAll('#produkt .shot, .bt .photo, .shop-shot').forEach(el => el.classList.add('wipe'));
+  document.querySelectorAll('.chips').forEach(ul => [...ul.children].forEach((li, n) => li.style.setProperty('--n', n)));
+  document.querySelectorAll('.shop-buy .chips').forEach(ul => ul.parentElement.classList.add('reveal'));
+  document.querySelectorAll('.mix').forEach(reveal);
+
+  /* Zahlen zählen hoch, sobald sie sichtbar werden (Screenreader lesen nur den Endwert) */
+  document.querySelectorAll('.bt .fact b').forEach(b => {
+    const final = b.textContent, nums = final.match(/\d+/g); if (!nums) return;
+    const sr = document.createElement('span'), vis = document.createElement('span');
+    sr.className = 'sr'; sr.textContent = final; vis.setAttribute('aria-hidden', 'true'); vis.textContent = final;
+    b.textContent = ''; b.append(sr, vis);
+    b.closest('.fact')._onIn = () => {
+      const t0 = performance.now(), dur = 1400;
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        let k = 0; vis.textContent = final.replace(/\d+/g, () => String(Math.round(+nums[k++] * e)));
+        if (p < 1) requestAnimationFrame(step); else vis.textContent = final;
+      };
+      requestAnimationFrame(step);
+    };
+  });
 }
 
 /* ---------- Strich unter dem aktiven Menüpunkt ---------- */
 const nav = header.querySelector('nav'), navLinks = [...nav.querySelectorAll('a')];
 const ink = document.createElement('span'); ink.className = 'ink'; ink.setAttribute('aria-hidden', 'true'); nav.append(ink);
+const progress = document.createElement('span'); progress.className = 'progress'; progress.setAttribute('aria-hidden', 'true'); header.append(progress);
 let inkOn = null, inkHover = null, inkY = -1;
 function placeInk(a){
   if (!a){ nav.style.setProperty('--o', 0); return; }
@@ -211,6 +256,8 @@ function placeInk(a){
 }
 function updInk(force){
   if (!force && scrollY === inkY) return; inkY = scrollY;
+  const room = document.documentElement.scrollHeight - innerHeight;
+  header.style.setProperty('--p', room > 0 ? Math.min(1, scrollY / room).toFixed(4) : 0);
   let hit = null;
   if (!view){
     const mid = innerHeight * .45;
